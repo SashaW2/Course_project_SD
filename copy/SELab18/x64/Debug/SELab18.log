@@ -1,0 +1,85 @@
+﻿Сборка начата 26.11.2024 15:36:11.
+Уровень детализации журнала: Normal.     1>Проект "D:\КПО\Курсовой проект\SE_Lab18\SELab18\SELab18.vcxproj" в узле 2 (целевые объекты Build).
+     1>C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Microsoft\VC\v170\Microsoft.CppBuild.targets(531,5): warning MSB8028: промежуточный каталог (x64\Debug\) содержит файлы, которые используются совместно с другим проектом (SELab18_copy.vcxproj).  Это может привести к ошибкам очистки и перестроения.
+     1>InitializeBuildStatus:
+         Обращение к "x64\Debug\SELab18.tlog\unsuccessfulbuild".
+       ClCompile:
+         C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.37.32822\bin\HostX64\x64\CL.exe /c /ZI /JMC /nologo /W3 /WX- /diagnostics:column /sdl /Od /D _DEBUG /D _CONSOLE /D _UNICODE /D UNICODE /Gm- /EHsc /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /permissive- /Fo"x64\Debug\\" /Fd"x64\Debug\vc143.pdb" /external:W3 /Gd /TP /FC /errorReport:prompt Error.cpp FST.cpp GRB.cpp In.cpp IT.cpp Lexer.cpp Log.cpp LT.cpp MFST.cpp Out.cpp Parm.cpp SELab18.cpp
+         Error.cpp
+     1>D:\КПО\Курсовой проект\SE_Lab18\SELab18\IT.h(35,35): warning C4267: =: преобразование из "size_t" в "int"; возможна потеря данных
+         FST.cpp
+     1>D:\КПО\Курсовой проект\SE_Lab18\SELab18\IT.h(35,35): warning C4267: =: преобразование из "size_t" в "int"; возможна потеря данных
+     1>D:\КПО\Курсовой проект\SE_Lab18\SELab18\FST.cpp(73,23): warning C4267: инициализация: преобразование из "size_t" в "short"; возможна потеря данных
+         GRB.cpp
+     1>D:\КПО\Курсовой проект\SE_Lab18\SELab18\IT.h(35,35): warning C4267: =: преобразование из "size_t" в "int"; возможна потеря данных
+         In.cpp
+     1>D:\КПО\Курсовой проект\SE_Lab18\SELab18\IT.h(35,35): warning C4267: =: преобразование из "size_t" в "int"; возможна потеря данных
+     1>D:\КПО\Курсовой проект\SE_Lab18\SELab18\In.cpp(88,34): warning C4805: ==: небезопасное смешение типа "int" и типа "bool" в операции
+         IT.cpp
+     1>D:\КПО\Курсовой проект\SE_Lab18\SELab18\IT.h(35,35): warning C4267: =: преобразование из "size_t" в "int"; возможна потеря данных
+         Lexer.cpp
+     1>D:\КПО\Курсовой проект\SE_Lab18\SELab18\IT.h(35,35): warning C4267: =: преобразование из "size_t" в "int"; возможна потеря данных
+         Log.cpp
+     1>D:\КПО\Курсовой проект\SE_Lab18\SELab18\IT.h(35,35): warning C4267: =: преобразование из "size_t" в "int"; возможна потеря данных
+         LT.cpp
+     1>D:\КПО\Курсовой проект\SE_Lab18\SELab18\IT.h(35,35): warning C4267: =: преобразование из "size_t" в "int"; возможна потеря данных
+         MFST.cpp
+     1>D:\КПО\Курсовой проект\SE_Lab18\SELab18\IT.h(35,35): warning C4267: =: преобразование из "size_t" в "int"; возможна потеря данных
+     1>D:\КПО\Курсовой проект\SE_Lab18\SELab18\MFST.cpp(209,66): warning C4267: =: преобразование из "size_t" в "short"; возможна потеря данных
+         Out.cpp
+     1>D:\КПО\Курсовой проект\SE_Lab18\SELab18\IT.h(35,35): warning C4267: =: преобразование из "size_t" в "int"; возможна потеря данных
+         Parm.cpp
+     1>D:\КПО\Курсовой проект\SE_Lab18\SELab18\IT.h(35,35): warning C4267: =: преобразование из "size_t" в "int"; возможна потеря данных
+         SELab18.cpp
+     1>D:\КПО\Курсовой проект\SE_Lab18\SELab18\IT.h(35,35): warning C4267: =: преобразование из "size_t" в "int"; возможна потеря данных
+         Создание кода...
+       Link:
+         C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.37.32822\bin\HostX64\x64\link.exe /ERRORREPORT:PROMPT /OUT:"D:\КПО\Курсовой проект\SE_Lab18\x64\Debug\SELab18.exe" /INCREMENTAL /ILK:"x64\Debug\SELab18.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"D:\КПО\Курсовой проект\SE_Lab18\x64\Debug\SELab18.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"D:\КПО\Курсовой проект\SE_Lab18\x64\Debug\SELab18.lib" /MACHINE:X64 x64\Debug\Error.obj
+         x64\Debug\FST.obj
+         x64\Debug\GRB.obj
+         x64\Debug\In.obj
+         x64\Debug\IT.obj
+         x64\Debug\Lexer.obj
+         x64\Debug\Log.obj
+         x64\Debug\LT.obj
+         x64\Debug\MFST.obj
+         x64\Debug\Out.obj
+         x64\Debug\Parm.obj
+         x64\Debug\SELab18.obj
+         SELab18.vcxproj -> D:\КПО\Курсовой проект\SE_Lab18\x64\Debug\SELab18.exe
+       TlogCleanup:
+         Следующие элементы будут удалены из tlogs, так как они были удалены из проекта или сборки: D:\КПО\Лаб_18\SELab18\SELab18\Error.cpp.
+       FinalizeBuildStatus:
+         Файл "x64\Debug\SELab18.tlog\unsuccessfulbuild" удаляется.
+         Обращение к "x64\Debug\SELab18.tlog\SELab18.lastbuildstate".
+     1>Сборка проекта "D:\КПО\Курсовой проект\SE_Lab18\SELab18\SELab18.vcxproj" завершена (целевые объекты Build).
+
+Сборка успешно завершена.
+
+       "D:\КПО\Курсовой проект\SE_Lab18\SELab18\SELab18.vcxproj" (целевой объект Build ) (1) ->
+       (Целевой объект PrepareForBuild) -> 
+         C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Microsoft\VC\v170\Microsoft.CppBuild.targets(531,5): warning MSB8028: промежуточный каталог (x64\Debug\) содержит файлы, которые используются совместно с другим проектом (SELab18_copy.vcxproj).  Это может привести к ошибкам очистки и перестроения.
+
+
+       "D:\КПО\Курсовой проект\SE_Lab18\SELab18\SELab18.vcxproj" (целевой объект Build ) (1) ->
+       (Целевой объект ClCompile) -> 
+         D:\КПО\Курсовой проект\SE_Lab18\SELab18\IT.h(35,35): warning C4267: =: преобразование из "size_t" в "int"; возможна потеря данных
+         D:\КПО\Курсовой проект\SE_Lab18\SELab18\IT.h(35,35): warning C4267: =: преобразование из "size_t" в "int"; возможна потеря данных
+         D:\КПО\Курсовой проект\SE_Lab18\SELab18\FST.cpp(73,23): warning C4267: инициализация: преобразование из "size_t" в "short"; возможна потеря данных
+         D:\КПО\Курсовой проект\SE_Lab18\SELab18\IT.h(35,35): warning C4267: =: преобразование из "size_t" в "int"; возможна потеря данных
+         D:\КПО\Курсовой проект\SE_Lab18\SELab18\IT.h(35,35): warning C4267: =: преобразование из "size_t" в "int"; возможна потеря данных
+         D:\КПО\Курсовой проект\SE_Lab18\SELab18\In.cpp(88,34): warning C4805: ==: небезопасное смешение типа "int" и типа "bool" в операции
+         D:\КПО\Курсовой проект\SE_Lab18\SELab18\IT.h(35,35): warning C4267: =: преобразование из "size_t" в "int"; возможна потеря данных
+         D:\КПО\Курсовой проект\SE_Lab18\SELab18\IT.h(35,35): warning C4267: =: преобразование из "size_t" в "int"; возможна потеря данных
+         D:\КПО\Курсовой проект\SE_Lab18\SELab18\IT.h(35,35): warning C4267: =: преобразование из "size_t" в "int"; возможна потеря данных
+         D:\КПО\Курсовой проект\SE_Lab18\SELab18\IT.h(35,35): warning C4267: =: преобразование из "size_t" в "int"; возможна потеря данных
+         D:\КПО\Курсовой проект\SE_Lab18\SELab18\IT.h(35,35): warning C4267: =: преобразование из "size_t" в "int"; возможна потеря данных
+         D:\КПО\Курсовой проект\SE_Lab18\SELab18\MFST.cpp(209,66): warning C4267: =: преобразование из "size_t" в "short"; возможна потеря данных
+         D:\КПО\Курсовой проект\SE_Lab18\SELab18\IT.h(35,35): warning C4267: =: преобразование из "size_t" в "int"; возможна потеря данных
+         D:\КПО\Курсовой проект\SE_Lab18\SELab18\IT.h(35,35): warning C4267: =: преобразование из "size_t" в "int"; возможна потеря данных
+         D:\КПО\Курсовой проект\SE_Lab18\SELab18\IT.h(35,35): warning C4267: =: преобразование из "size_t" в "int"; возможна потеря данных
+
+    Предупреждений: 16
+    Ошибок: 0
+
+Прошло времени 00:00:05.78

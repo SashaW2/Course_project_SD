@@ -1,0 +1,45 @@
+﻿Сборка начата 15.12.2024 21:09:32.
+Уровень детализации журнала: Normal.     1>Проект "D:\КПО\Курсовой_проект\СourseProjectKPO\СourseProjectKPO\СourseProjectKPO.vcxproj" в узле 2 (целевые объекты Build).
+     1>InitializeBuildStatus:
+         Создание "Debug\СourseProjectKPO.tlog\unsuccessfulbuild", так как было задано "AlwaysCreate".
+         Обращение к "Debug\СourseProjectKPO.tlog\unsuccessfulbuild".
+       ClCompile:
+         C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.37.32822\bin\HostX86\x86\CL.exe /c /ZI /JMC /nologo /W3 /WX- /diagnostics:column /sdl /Od /Oy- /D WIN32 /D _DEBUG /D _CONSOLE /D _UNICODE /D UNICODE /Gm- /EHsc /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /permissive- /Fo"Debug\\" /Fd"Debug\vc143.pdb" /external:W3 /Gd /TP /analyze- /FC /errorReport:prompt Semantic.cpp
+         Semantic.cpp
+     1>D:\КПО\Курсовой_проект\СourseProjectKPO\СourseProjectKPO\Semantic.cpp(245,25): warning C4018: <: несоответствие типов со знаком и без знака
+     1>D:\КПО\Курсовой_проект\СourseProjectKPO\СourseProjectKPO\Semantic.cpp(419,18): warning C4018: >=: несоответствие типов со знаком и без знака
+     1>D:\КПО\Курсовой_проект\СourseProjectKPO\СourseProjectKPO\Semantic.cpp(33): warning C4715: SA::checkFieldOfView: значение возвращается не при всех путях выполнения
+       Link:
+         C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.37.32822\bin\HostX86\x86\link.exe /ERRORREPORT:PROMPT /OUT:"D:\КПО\Курсовой_проект\СourseProjectKPO\Debug\СourseProjectKPO.exe" /INCREMENTAL /ILK:"Debug\СourseProjectKPO.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"D:\КПО\Курсовой_проект\СourseProjectKPO\Debug\СourseProjectKPO.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"D:\КПО\Курсовой_проект\СourseProjectKPO\Debug\СourseProjectKPO.lib" /MACHINE:X86 Debug\Error.obj
+         Debug\FST.obj
+         Debug\GenerateASMCode.obj
+         Debug\GRB.obj
+         Debug\In.obj
+         Debug\IT.obj
+         Debug\Lexer.obj
+         Debug\Log.obj
+         Debug\LT.obj
+         Debug\MFST.obj
+         Debug\Out.obj
+         Debug\Parm.obj
+         Debug\PolishNotation.obj
+         Debug\Semantic.obj
+         "Debug\СourseProjectKPO.obj"
+         СourseProjectKPO.vcxproj -> D:\КПО\Курсовой_проект\СourseProjectKPO\Debug\СourseProjectKPO.exe
+       FinalizeBuildStatus:
+         Файл "Debug\СourseProjectKPO.tlog\unsuccessfulbuild" удаляется.
+         Обращение к "Debug\СourseProjectKPO.tlog\СourseProjectKPO.lastbuildstate".
+     1>Сборка проекта "D:\КПО\Курсовой_проект\СourseProjectKPO\СourseProjectKPO\СourseProjectKPO.vcxproj" завершена (целевые объекты Build).
+
+Сборка успешно завершена.
+
+       "D:\КПО\Курсовой_проект\СourseProjectKPO\СourseProjectKPO\СourseProjectKPO.vcxproj" (целевой объект Build ) (1) ->
+       (Целевой объект ClCompile) -> 
+         D:\КПО\Курсовой_проект\СourseProjectKPO\СourseProjectKPO\Semantic.cpp(245,25): warning C4018: <: несоответствие типов со знаком и без знака
+         D:\КПО\Курсовой_проект\СourseProjectKPO\СourseProjectKPO\Semantic.cpp(419,18): warning C4018: >=: несоответствие типов со знаком и без знака
+         D:\КПО\Курсовой_проект\СourseProjectKPO\СourseProjectKPO\Semantic.cpp(33): warning C4715: SA::checkFieldOfView: значение возвращается не при всех путях выполнения
+
+    Предупреждений: 3
+    Ошибок: 0
+
+Прошло времени 00:00:01.12

@@ -1,0 +1,41 @@
+number option opn(number x, number y)  $ комментарий
+{
+create number z;
+z = -(x*(~(~x&y+(~y))+5));
+revert z; 
+}; 
+line option opl(line a, line b)
+{
+create line c;
+c = concatstr(a,b);
+revert c; 
+}; 
+main
+{
+create ubyte x;
+create ubyte y;
+create ubyte z;
+create number no = 10;
+create number nt = 5;
+create number nth;
+create logic flag = true;
+create line la;
+create line lb;
+create line lc;
+x = 2;
+y = 5;
+y = x&y;
+la = '1234567890';
+lb = '1234567890'; 
+when (flag) do
+{
+z = y-x;
+nth = opn(no, nt);
+lc = opl(la,lb);
+};
+print 'Контрольный пример:';
+print z;
+print nth;
+print lc;
+revert 0;
+};

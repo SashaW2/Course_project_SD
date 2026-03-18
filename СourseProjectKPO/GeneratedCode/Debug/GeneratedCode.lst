@@ -1,0 +1,480 @@
+Microsoft (R) Macro Assembler Version 14.37.32822.0	    12/16/24 11:49:01
+GeneratedCode.asm					     Page 1 - 1
+
+
+				.586
+				.model flat, stdcall
+				includelib kernel32.lib
+				includelib libucrt.lib
+				includelib BASLib.lib
+
+				concatstr proto: dword, :dword
+				copystr proto: dword, :dword
+				isnegative proto: sdword
+				getsum proto: sdword, :sdword
+				getmax proto: sdword, :sdword
+				outstr proto: dword
+				outint proto: sdword
+				ExitProcess proto: dword
+
+				.stack 4096
+
+ 00000000			.const
+ 00000000 45 72 72 6F 72	    errorOverflow    byte    "Error: Overflow has been reached", 0
+	   3A 20 4F 76 65
+	   72 66 6C 6F 77
+	   20 68 61 73 20
+	   62 65 65 6E 20
+	   72 65 61 63 68
+	   65 64 00
+ 00000021 45 72 72 6F 72	    errorDivisionByZero    byte    "Error: division by zero", 0
+	   3A 20 64 69 76
+	   69 73 69 6F 6E
+	   20 62 79 20 7A
+	   65 72 6F 00
+ 00000039 45 72 72 6F 72	    errorUnsignedNumber    byte    "Error: The unsigned number must be greater than 0", 0
+	   3A 20 54 68 65
+	   20 75 6E 73 69
+	   67 6E 65 64 20
+	   6E 75 6D 62 65
+	   72 20 6D 75 73
+	   74 20 62 65 20
+	   67 72 65 61 74
+	   65 72 20 74 68
+	   61 6E 20 30 00
+ 0000006B 05			    L0    byte    5
+ 0000006C 00000001		    L1    sdword    1
+ 00000070 0A			    L2    byte    10
+ 00000071 05			    L3    byte    5
+ 00000072 48 65 6C 6C 6F	    L4    byte    "Hello, ", 0
+	   2C 20 00
+ 0000007A 02			    L5    byte    2
+ 0000007B 05			    L6    byte    5
+ 0000007C 48 65 6C 6C 6F	    L7    byte    "Hello", 0
+	   00
+ 00000082 77 6F 72 6C 64	    L8    byte    "world!!!", 0
+	   21 21 21 00
+ 0000008B 02			    L9    byte    2
+ 0000008C 14			    L10    byte    20
+ 0000008D 0000000A		    L11    sdword    10
+ 00000091 00000001		    L12    sdword    1
+ 00000095 43 6F 6E 74 72	    L13    byte    "Control example:", 0
+	   6F 6C 20 65 78
+	   61 6D 70 6C 65
+	   3A 00
+ 000000A6 00000000		    L14    sdword    0
+
+ 00000000			.data
+ 00000000 00000000		    z_opn    sdword    0
+ 00000004			    c_opl    byte    255 dup(0)
+ 00000103 00			    x_main    byte    0
+ 00000104 00			    y_main    byte    0
+ 00000105 00			    z_main    byte    0
+ 00000106 00000000		    no_main    sdword    0
+ 0000010A 00000000		    nt_main    sdword    0
+ 0000010E 00000000		    nth_main    sdword    0
+ 00000112 00			    flag_main    byte    0
+ 00000113			    la_main    byte    255 dup(0)
+ 00000212			    lb_main    byte    255 dup(0)
+ 00000311			    lc_main    byte    255 dup(0)
+ 00000410			    ld_main    byte    255 dup(0)
+
+ 00000000			.code
+ 00000000			overflow:
+ 00000000  68 00000000 R	    push offset errorOverflow
+ 00000005  E8 00000000 E	    call outstr
+ 0000000A  6A 01		    push 1
+ 0000000C  E8 00000000 E	    call ExitProcess
+
+ 00000011			division_by_zero:
+ 00000011  68 00000021 R	    push offset errorDivisionByZero
+ 00000016  E8 00000000 E	    call outstr
+ 0000001B  6A 01		    push 1
+ 0000001D  E8 00000000 E	    call ExitProcess
+
+ 00000022			unsigned_number:
+ 00000022  68 00000039 R	    push offset errorUnsignedNumber
+ 00000027  E8 00000000 E	    call outstr
+ 0000002C  6A 01		    push 1
+ 0000002E  E8 00000000 E	    call ExitProcess
+
+ 00000033			opn proc, x: sdword, y: sdword
+ 00000036  FF 75 08		    push x
+ 00000039  FF 75 08		    push x
+ 0000003C  58			    pop eax
+ 0000003D  3D 000000FF		    cmp eax, 255
+ 00000042  7F 0A		    jg notWithNumber0
+ 00000044  83 F8 00		    cmp eax, 0
+ 00000047  7C 05		    jl notWithNumber0
+ 00000049  F6 D0		    not al
+ 0000004B  50			    push eax
+ 0000004C  EB 03		    jmp continueExecution0
+ 0000004E			    notWithNumber0:
+ 0000004E  F7 D0		    not eax
+ 00000050  50			    push eax
+ 00000051			    continueExecution0:
+ 00000051  FF 75 0C		    push y
+ 00000054  5B			    pop ebx
+ 00000055  58			    pop eax
+ 00000056  23 C3		    and eax, ebx
+ 00000058  50			    push eax
+ 00000059  FF 75 0C		    push y
+ 0000005C  58			    pop eax
+ 0000005D  3D 000000FF		    cmp eax, 255
+ 00000062  7F 0A		    jg notWithNumber1
+ 00000064  83 F8 00		    cmp eax, 0
+ 00000067  7C 05		    jl notWithNumber1
+ 00000069  F6 D0		    not al
+ 0000006B  50			    push eax
+ 0000006C  EB 03		    jmp continueExecution1
+ 0000006E			    notWithNumber1:
+ 0000006E  F7 D0		    not eax
+ 00000070  50			    push eax
+ 00000071			    continueExecution1:
+ 00000071  5B			    pop ebx
+ 00000072  58			    pop eax
+ 00000073  03 C3		    add eax, ebx
+ 00000075  70 89		    jo overflow
+ 00000077  50			    push eax
+ 00000078  58			    pop eax
+ 00000079  3D 000000FF		    cmp eax, 255
+ 0000007E  7F 0A		    jg notWithNumber2
+ 00000080  83 F8 00		    cmp eax, 0
+ 00000083  7C 05		    jl notWithNumber2
+ 00000085  F6 D0		    not al
+ 00000087  50			    push eax
+ 00000088  EB 03		    jmp continueExecution2
+ 0000008A			    notWithNumber2:
+ 0000008A  F7 D0		    not eax
+ 0000008C  50			    push eax
+ 0000008D			    continueExecution2:
+ 0000008D  A0 0000006B R	    mov al, L0
+ 00000092  0F B6 C0		    movzx eax, al
+ 00000095  50			    push eax
+ 00000096  5B			    pop ebx
+ 00000097  58			    pop eax
+ 00000098  03 C3		    add eax, ebx
+ 0000009A  0F 80 FFFFFF60	    jo overflow
+ 000000A0  50			    push eax
+ 000000A1  5B			    pop ebx
+ 000000A2  58			    pop eax
+ 000000A3  0F AF C3		    imul eax, ebx
+ 000000A6  0F 80 FFFFFF54	    jo overflow
+ 000000AC  50			    push eax
+ 000000AD  58			    pop eax
+ 000000AE  F7 D8		    neg eax
+ 000000B0  50			    push eax
+ 000000B1  58			    pop eax
+ 000000B2  A3 00000000 R	    mov z_opn, eax
+ 000000B7  A1 0000006C R	    mov eax, L1
+				    ret
+ 000000C0			opn endp
+
+ 000000C0			opl proc, a: dword, b: dword
+ 000000C3  FF 75 0C		    push b
+ 000000C6  FF 75 08		    push a
+ 000000C9  E8 00000000 E	    call concatstr
+ 000000CE  50			    push eax
+ 000000CF  5E			    pop esi
+ 000000D0  BF 00000004 R	    mov edi, offset c_opl
+ 000000D5			    copy_loop0:
+ 000000D5  8A 06		    mov al, [esi]
+ 000000D7  88 07		    mov [edi], al
+ 000000D9  46			    inc esi
+ 000000DA  47			    inc edi
+ 000000DB  3C 00		    cmp al, 0
+ 000000DD  75 F6		    jne copy_loop0
+ 000000DF  B8 00000004 R	    mov eax, offset c_opl
+				    ret
+ 000000E8			opl endp
+
+ 000000E8			main proc
+ 000000E8  A0 00000070 R	    mov al, L2
+ 000000ED  0F B6 C0		    movzx eax, al
+ 000000F0  50			    push eax
+ 000000F1  58			    pop eax
+ 000000F2  A3 00000106 R	    mov no_main, eax
+ 000000F7  A0 00000071 R	    mov al, L3
+ 000000FC  0F B6 C0		    movzx eax, al
+ 000000FF  50			    push eax
+ 00000100  58			    pop eax
+ 00000101  F7 D8		    neg eax
+ 00000103  50			    push eax
+ 00000104  58			    pop eax
+ 00000105  A3 0000010A R	    mov nt_main, eax
+ 0000010A  FF 35 0000010A R	    push nt_main
+ 00000110  E8 00000000 E	    call isnegative
+ 00000115  50			    push eax
+ 00000116  58			    pop eax
+ 00000117  A2 00000112 R	    mov flag_main, al
+ 0000011C  68 00000072 R	    push offset L4
+ 00000121  5E			    pop esi
+ 00000122  BF 00000113 R	    mov edi, offset la_main
+ 00000127			    copy_loop1:
+ 00000127  8A 06		    mov al, [esi]
+ 00000129  88 07		    mov [edi], al
+ 0000012B  46			    inc esi
+ 0000012C  47			    inc edi
+ 0000012D  3C 00		    cmp al, 0
+ 0000012F  75 F6		    jne copy_loop1
+ 00000131  A0 0000007A R	    mov al, L5
+ 00000136  0F B6 C0		    movzx eax, al
+ 00000139  50			    push eax
+ 0000013A  58			    pop eax
+ 0000013B  3D 000000FF		    cmp eax, 255
+ 00000140  0F 8F FFFFFEBA	    jg overflow
+ 00000146  83 F8 00		    cmp eax, 0
+ 00000149  0F 8C FFFFFED3	    jl unsigned_number
+ 0000014F  A2 00000103 R	    mov x_main, al
+ 00000154  A0 0000007B R	    mov al, L6
+ 00000159  0F B6 C0		    movzx eax, al
+ 0000015C  50			    push eax
+ 0000015D  58			    pop eax
+ 0000015E  3D 000000FF		    cmp eax, 255
+ 00000163  0F 8F FFFFFE97	    jg overflow
+ 00000169  83 F8 00		    cmp eax, 0
+ 0000016C  0F 8C FFFFFEB0	    jl unsigned_number
+ 00000172  A2 00000104 R	    mov y_main, al
+ 00000177  68 0000007C R	    push offset L7
+ 0000017C  5E			    pop esi
+ 0000017D  BF 00000212 R	    mov edi, offset lb_main
+ 00000182			    copy_loop2:
+ 00000182  8A 06		    mov al, [esi]
+ 00000184  88 07		    mov [edi], al
+ 00000186  46			    inc esi
+ 00000187  47			    inc edi
+ 00000188  3C 00		    cmp al, 0
+ 0000018A  75 F6		    jne copy_loop2
+ 0000018C  68 00000082 R	    push offset L8
+ 00000191  5E			    pop esi
+ 00000192  BF 00000311 R	    mov edi, offset lc_main
+ 00000197			    copy_loop3:
+ 00000197  8A 06		    mov al, [esi]
+ 00000199  88 07		    mov [edi], al
+ 0000019B  46			    inc esi
+ 0000019C  47			    inc edi
+ 0000019D  3C 00		    cmp al, 0
+ 0000019F  75 F6		    jne copy_loop3
+ 000001A1  80 3D 00000112 R	    cmp flag_main, 1
+	   01
+ 000001A8  0F 85 0000010C	    jne continue_0
+
+ 000001AE			condition_0:
+ 000001AE  A0 00000103 R	    mov al, x_main
+ 000001B3  0F B6 C0		    movzx eax, al
+ 000001B6  50			    push eax
+ 000001B7  58			    pop eax
+ 000001B8  3D 000000FF		    cmp eax, 255
+ 000001BD  7F 0A		    jg notWithNumber3
+ 000001BF  83 F8 00		    cmp eax, 0
+ 000001C2  7C 05		    jl notWithNumber3
+ 000001C4  F6 D0		    not al
+ 000001C6  50			    push eax
+ 000001C7  EB 03		    jmp continueExecution3
+ 000001C9			    notWithNumber3:
+ 000001C9  F7 D0		    not eax
+ 000001CB  50			    push eax
+ 000001CC			    continueExecution3:
+ 000001CC  A0 00000104 R	    mov al, y_main
+ 000001D1  0F B6 C0		    movzx eax, al
+ 000001D4  50			    push eax
+ 000001D5  A0 0000008B R	    mov al, L9
+ 000001DA  0F B6 C0		    movzx eax, al
+ 000001DD  50			    push eax
+ 000001DE  5B			    pop ebx
+ 000001DF  58			    pop eax
+ 000001E0  0F AF C3		    imul eax, ebx
+ 000001E3  0F 80 FFFFFE17	    jo overflow
+ 000001E9  50			    push eax
+ 000001EA  5B			    pop ebx
+ 000001EB  58			    pop eax
+ 000001EC  2B C3		    sub eax, ebx
+ 000001EE  0F 80 FFFFFE0C	    jo overflow
+ 000001F4  50			    push eax
+ 000001F5  A0 0000008C R	    mov al, L10
+ 000001FA  0F B6 C0		    movzx eax, al
+ 000001FD  50			    push eax
+ 000001FE  5B			    pop ebx
+ 000001FF  58			    pop eax
+ 00000200  2B C3		    sub eax, ebx
+ 00000202  0F 80 FFFFFDF8	    jo overflow
+ 00000208  50			    push eax
+ 00000209  58			    pop eax
+ 0000020A  3D 000000FF		    cmp eax, 255
+ 0000020F  0F 8F FFFFFDEB	    jg overflow
+ 00000215  83 F8 00		    cmp eax, 0
+ 00000218  0F 8C FFFFFE04	    jl unsigned_number
+ 0000021E  A2 00000105 R	    mov z_main, al
+ 00000223  FF 35 0000010A R	    push nt_main
+ 00000229  FF 35 00000106 R	    push no_main
+ 0000022F  E8 FFFFFDFF		    call opn
+ 00000234  50			    push eax
+ 00000235  FF 35 00000106 R	    push no_main
+ 0000023B  FF 35 0000008D R	    push L11
+ 00000241  E8 00000000 E	    call getsum
+ 00000246  50			    push eax
+ 00000247  FF 35 0000010A R	    push nt_main
+ 0000024D  FF 35 00000091 R	    push L12
+ 00000253  E8 00000000 E	    call getmax
+ 00000258  50			    push eax
+ 00000259  5B			    pop ebx
+ 0000025A  58			    pop eax
+ 0000025B  83 FB 00		    cmp ebx, 0
+ 0000025E  0F 84 FFFFFDAD	    je division_by_zero
+ 00000264  33 D2		    xor edx, edx
+ 00000266  F7 FB		    idiv ebx
+ 00000268  50			    push eax
+ 00000269  5B			    pop ebx
+ 0000026A  58			    pop eax
+ 0000026B  03 C3		    add eax, ebx
+ 0000026D  0F 80 FFFFFD8D	    jo overflow
+ 00000273  50			    push eax
+ 00000274  58			    pop eax
+ 00000275  A3 0000010E R	    mov nth_main, eax
+ 0000027A  68 00000311 R	    push offset lc_main
+ 0000027F  68 00000212 R	    push offset lb_main
+ 00000284  E8 00000000 E	    call copystr
+ 00000289  50			    push eax
+ 0000028A  5E			    pop esi
+ 0000028B  BF 00000212 R	    mov edi, offset lb_main
+ 00000290			    copy_loop4:
+ 00000290  8A 06		    mov al, [esi]
+ 00000292  88 07		    mov [edi], al
+ 00000294  46			    inc esi
+ 00000295  47			    inc edi
+ 00000296  3C 00		    cmp al, 0
+ 00000298  75 F6		    jne copy_loop4
+ 0000029A  68 00000212 R	    push offset lb_main
+ 0000029F  68 00000113 R	    push offset la_main
+ 000002A4  E8 FFFFFE17		    call opl
+ 000002A9  50			    push eax
+ 000002AA  5E			    pop esi
+ 000002AB  BF 00000410 R	    mov edi, offset ld_main
+ 000002B0			    copy_loop5:
+ 000002B0  8A 06		    mov al, [esi]
+ 000002B2  88 07		    mov [edi], al
+ 000002B4  46			    inc esi
+ 000002B5  47			    inc edi
+ 000002B6  3C 00		    cmp al, 0
+ 000002B8  75 F6		    jne copy_loop5
+
+ 000002BA			continue_0:
+ 000002BA  68 00000095 R	    push offset L13
+ 000002BF  E8 00000000 E	    call outstr
+ 000002C4  A0 00000105 R	    mov al, z_main
+ 000002C9  0F B6 C0		    movzx eax, al
+ 000002CC  50			    push eax
+ 000002CD  E8 00000000 E	    call outint
+ 000002D2  FF 35 0000010E R	    push nth_main
+ 000002D8  E8 00000000 E	    call outint
+ 000002DD  68 00000410 R	    push offset ld_main
+ 000002E2  E8 00000000 E	    call outstr
+ 000002E7  6A 00		    push 0
+ 000002E9  E8 00000000 E	    call ExitProcess
+ 000002EE			main endp
+
+				end main
+Microsoft (R) Macro Assembler Version 14.37.32822.0	    12/16/24 11:49:01
+GeneratedCode.asm					     Symbols 2 - 1
+
+
+
+
+Segments and Groups:
+
+                N a m e                 Size     Length   Align   Combine Class
+
+CONST  . . . . . . . . . . . . .	32 Bit	 000000AA Para	  Public  'CONST'	 ReadOnly
+FLAT . . . . . . . . . . . . . .	GROUP
+STACK  . . . . . . . . . . . . .	32 Bit	 00001000 Para	  Stack	  'STACK'	 
+_DATA  . . . . . . . . . . . . .	32 Bit	 0000050F Para	  Public  'DATA'	
+_TEXT  . . . . . . . . . . . . .	32 Bit	 000002EE Para	  Public  'CODE'	
+
+
+Procedures, parameters, and locals:
+
+                N a m e                 Type     Value    Attr
+
+ExitProcess  . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+concatstr  . . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+copystr  . . . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+getmax . . . . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+getsum . . . . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+isnegative . . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+main . . . . . . . . . . . . . .	P Near	 000000E8 _TEXT	Length= 00000206 Public STDCALL
+  copy_loop1 . . . . . . . . . .	L Near	 00000127 _TEXT	
+  copy_loop2 . . . . . . . . . .	L Near	 00000182 _TEXT	
+  copy_loop3 . . . . . . . . . .	L Near	 00000197 _TEXT	
+  condition_0  . . . . . . . . .	L Near	 000001AE _TEXT	
+  notWithNumber3 . . . . . . . .	L Near	 000001C9 _TEXT	
+  continueExecution3 . . . . . .	L Near	 000001CC _TEXT	
+  copy_loop4 . . . . . . . . . .	L Near	 00000290 _TEXT	
+  copy_loop5 . . . . . . . . . .	L Near	 000002B0 _TEXT	
+  continue_0 . . . . . . . . . .	L Near	 000002BA _TEXT	
+opl  . . . . . . . . . . . . . .	P Near	 000000C0 _TEXT	Length= 00000028 Public STDCALL
+  a  . . . . . . . . . . . . . .	DWord	 bp + 00000008
+  b  . . . . . . . . . . . . . .	DWord	 bp + 0000000C
+  copy_loop0 . . . . . . . . . .	L Near	 000000D5 _TEXT	
+opn  . . . . . . . . . . . . . .	P Near	 00000033 _TEXT	Length= 0000008D Public STDCALL
+  x  . . . . . . . . . . . . . .	DWord	 bp + 00000008
+  y  . . . . . . . . . . . . . .	DWord	 bp + 0000000C
+  notWithNumber0 . . . . . . . .	L Near	 0000004E _TEXT	
+  continueExecution0 . . . . . .	L Near	 00000051 _TEXT	
+  notWithNumber1 . . . . . . . .	L Near	 0000006E _TEXT	
+  continueExecution1 . . . . . .	L Near	 00000071 _TEXT	
+  notWithNumber2 . . . . . . . .	L Near	 0000008A _TEXT	
+  continueExecution2 . . . . . .	L Near	 0000008D _TEXT	
+outint . . . . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+outstr . . . . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+
+
+Symbols:
+
+                N a m e                 Type     Value    Attr
+
+@CodeSize  . . . . . . . . . . .	Number	 00000000h   
+@DataSize  . . . . . . . . . . .	Number	 00000000h   
+@Interface . . . . . . . . . . .	Number	 00000003h   
+@Model . . . . . . . . . . . . .	Number	 00000007h   
+@code  . . . . . . . . . . . . .	Text   	 _TEXT
+@data  . . . . . . . . . . . . .	Text   	 FLAT
+@fardata?  . . . . . . . . . . .	Text   	 FLAT
+@fardata . . . . . . . . . . . .	Text   	 FLAT
+@stack . . . . . . . . . . . . .	Text   	 FLAT
+L0 . . . . . . . . . . . . . . .	Byte	 0000006B CONST	
+L10  . . . . . . . . . . . . . .	Byte	 0000008C CONST	
+L11  . . . . . . . . . . . . . .	DWord	 0000008D CONST	
+L12  . . . . . . . . . . . . . .	DWord	 00000091 CONST	
+L13  . . . . . . . . . . . . . .	Byte	 00000095 CONST	
+L14  . . . . . . . . . . . . . .	DWord	 000000A6 CONST	
+L1 . . . . . . . . . . . . . . .	DWord	 0000006C CONST	
+L2 . . . . . . . . . . . . . . .	Byte	 00000070 CONST	
+L3 . . . . . . . . . . . . . . .	Byte	 00000071 CONST	
+L4 . . . . . . . . . . . . . . .	Byte	 00000072 CONST	
+L5 . . . . . . . . . . . . . . .	Byte	 0000007A CONST	
+L6 . . . . . . . . . . . . . . .	Byte	 0000007B CONST	
+L7 . . . . . . . . . . . . . . .	Byte	 0000007C CONST	
+L8 . . . . . . . . . . . . . . .	Byte	 00000082 CONST	
+L9 . . . . . . . . . . . . . . .	Byte	 0000008B CONST	
+c_opl  . . . . . . . . . . . . .	Byte	 00000004 _DATA	
+division_by_zero . . . . . . . .	L Near	 00000011 _TEXT	
+errorDivisionByZero  . . . . . .	Byte	 00000021 CONST	
+errorOverflow  . . . . . . . . .	Byte	 00000000 CONST	
+errorUnsignedNumber  . . . . . .	Byte	 00000039 CONST	
+flag_main  . . . . . . . . . . .	Byte	 00000112 _DATA	
+la_main  . . . . . . . . . . . .	Byte	 00000113 _DATA	
+lb_main  . . . . . . . . . . . .	Byte	 00000212 _DATA	
+lc_main  . . . . . . . . . . . .	Byte	 00000311 _DATA	
+ld_main  . . . . . . . . . . . .	Byte	 00000410 _DATA	
+no_main  . . . . . . . . . . . .	DWord	 00000106 _DATA	
+nt_main  . . . . . . . . . . . .	DWord	 0000010A _DATA	
+nth_main . . . . . . . . . . . .	DWord	 0000010E _DATA	
+overflow . . . . . . . . . . . .	L Near	 00000000 _TEXT	
+unsigned_number  . . . . . . . .	L Near	 00000022 _TEXT	
+x_main . . . . . . . . . . . . .	Byte	 00000103 _DATA	
+y_main . . . . . . . . . . . . .	Byte	 00000104 _DATA	
+z_main . . . . . . . . . . . . .	Byte	 00000105 _DATA	
+z_opn  . . . . . . . . . . . . .	DWord	 00000000 _DATA	
+
+	   0 Warnings
+	   0 Errors

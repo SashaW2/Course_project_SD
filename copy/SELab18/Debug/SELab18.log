@@ -1,0 +1,40 @@
+﻿Сборка начата 09.12.2024 0:43:31.
+Уровень детализации журнала: Normal.     1>Проект "D:\КПО\Курсовой проект\SE_Lab18\SELab18\SELab18.vcxproj" в узле 2 (целевые объекты Build).
+     1>InitializeBuildStatus:
+         Создание "Debug\SELab18.tlog\unsuccessfulbuild", так как было задано "AlwaysCreate".
+         Обращение к "Debug\SELab18.tlog\unsuccessfulbuild".
+       ClCompile:
+         C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.37.32822\bin\HostX86\x86\CL.exe /c /ZI /JMC /nologo /W3 /WX- /diagnostics:column /sdl /Od /Oy- /D WIN32 /D _DEBUG /D _CONSOLE /D _UNICODE /D UNICODE /Gm- /EHsc /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /permissive- /Fo"Debug\\" /Fd"Debug\vc143.pdb" /external:W3 /Gd /TP /analyze- /FC /errorReport:prompt MFST.cpp
+         MFST.cpp
+     1>D:\КПО\Курсовой проект\SE_Lab18\SELab18\MFST.cpp(215,66): warning C4267: =: преобразование из "size_t" в "short"; возможна потеря данных
+       Link:
+         C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.37.32822\bin\HostX86\x86\link.exe /ERRORREPORT:PROMPT /OUT:"D:\КПО\Курсовой проект\SE_Lab18\Debug\SELab18.exe" /INCREMENTAL /ILK:"Debug\SELab18.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"D:\КПО\Курсовой проект\SE_Lab18\Debug\SELab18.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"D:\КПО\Курсовой проект\SE_Lab18\Debug\SELab18.lib" /MACHINE:X86 Debug\Error.obj
+         Debug\FST.obj
+         Debug\GRB.obj
+         Debug\In.obj
+         Debug\IT.obj
+         Debug\Lexer.obj
+         Debug\Log.obj
+         Debug\LT.obj
+         Debug\MFST.obj
+         Debug\Out.obj
+         Debug\Parm.obj
+         Debug\PolishNotation.obj
+         Debug\SELab18.obj
+         Debug\Semantic.obj
+         SELab18.vcxproj -> D:\КПО\Курсовой проект\SE_Lab18\Debug\SELab18.exe
+       FinalizeBuildStatus:
+         Файл "Debug\SELab18.tlog\unsuccessfulbuild" удаляется.
+         Обращение к "Debug\SELab18.tlog\SELab18.lastbuildstate".
+     1>Сборка проекта "D:\КПО\Курсовой проект\SE_Lab18\SELab18\SELab18.vcxproj" завершена (целевые объекты Build).
+
+Сборка успешно завершена.
+
+       "D:\КПО\Курсовой проект\SE_Lab18\SELab18\SELab18.vcxproj" (целевой объект Build ) (1) ->
+       (Целевой объект ClCompile) -> 
+         D:\КПО\Курсовой проект\SE_Lab18\SELab18\MFST.cpp(215,66): warning C4267: =: преобразование из "size_t" в "short"; возможна потеря данных
+
+    Предупреждений: 1
+    Ошибок: 0
+
+Прошло времени 00:00:00.60
